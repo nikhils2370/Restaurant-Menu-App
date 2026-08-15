@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { getAllRecipes } from '@/api/recipeApi';
+import Link from 'next/link';
 
 const mealTypes = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Desserts', 'Drinks', 'Snack', 'Teatime'];
 const tagList = ['All', 'Popular', 'Spicy', 'Vegetarian', 'Seafood', "Chef's Special"];
@@ -139,11 +140,14 @@ export default function MenuPage() {
                                     const reviews = dish.reviewCount ? `(${dish.reviewCount})` : '';
 
                                     return (
+                                        
                                         <div
                                             key={dish.id}
                                             className="bg-stone-900 rounded-xl overflow-hidden border border-stone-800 hover:border-amber-500/50 transition duration-300 flex flex-col justify-between group shadow-lg"
                                         >
                                             <div>
+                                                <Link href={`/menu/${dish.id}`}>
+
                                                 <div className="relative h-48 w-full overflow-hidden">
                                                     <img
                                                         src={dish.image}
@@ -176,7 +180,8 @@ export default function MenuPage() {
                                                             ? (Array.isArray(dish.instructions) ? dish.instructions.join(' ') : dish.instructions)
                                                             : dish.description || `A delicious ${dish.cuisine || ''} style preparation.`}
                                                     </p>
-                                                </div>
+                                                    </div>
+                                                    </Link>
                                             </div>
 
                                             <div className="p-5 pt-0 flex items-center justify-between gap-3">
@@ -200,10 +205,12 @@ export default function MenuPage() {
                                                     )}
                                                 </button>
                                             </div>
-                                        </div>
+                                            </div>
+                                            
                                     );
                                 })}
                             </div>
+                            
                         ) : (
                             <div className="text-center py-16 bg-stone-900/40 rounded-2xl border border-stone-800 space-y-3">
                                 <span className="text-4xl">🍽️</span>
